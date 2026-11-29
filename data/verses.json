@@ -1,5 +1,13 @@
 [
   {
+    "id": "psalm-46-1",
+    "reference": "Psalm 46:1",
+    "text": "God is our refuge and strength, A very present help in trouble.",
+    "translation": "LSB",
+    "source": "https://bible.lockman.org/lsb/psalms/46/1",
+    "added": "2026-11-29"
+  },
+  {
     "id": "psalm-119-105",
     "reference": "Psalm 119:105",
     "text": "Your word is a lamp to my feet And a light to my path.",
