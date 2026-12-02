@@ -1,5 +1,13 @@
 [
   {
+    "id": "psalm-23-1",
+    "reference": "Psalm 23:1",
+    "text": "Yahweh is my shepherd, I shall not want.",
+    "translation": "LSB",
+    "source": "https://bible.lockman.org/lsb/psalms/23/1",
+    "added": "2026-12-02"
+  },
+  {
     "id": "psalm-46-1",
     "reference": "Psalm 46:1",
     "text": "God is our refuge and strength, A very present help in trouble.",
