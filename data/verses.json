@@ -1,5 +1,13 @@
 [
   {
+    "id": "john-3-16",
+    "reference": "John 3:16",
+    "text": "For God so loved the world, that He gave His only begotten Son, that whoever believes in Him shall not perish, but have eternal life.",
+    "translation": "LSB",
+    "source": "https://bible.lockman.org/lsb/john/3/16",
+    "added": "2026-12-06"
+  },
+  {
     "id": "psalm-23-1",
     "reference": "Psalm 23:1",
     "text": "Yahweh is my shepherd, I shall not want.",
