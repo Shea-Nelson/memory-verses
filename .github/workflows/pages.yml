@@ -18,9 +18,68 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate data/verses.json
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          path = Path("data/verses.json")
+          required = ("id", "reference", "text", "translation", "source", "added")
+
+          try:
+              data = json.loads(path.read_text(encoding="utf-8"))
+          except FileNotFoundError:
+              print(f"{path} is missing", file=sys.stderr)
+              sys.exit(1)
+          except json.JSONDecodeError as exc:
+              print(f"{path} is not valid JSON: {exc}", file=sys.stderr)
+              sys.exit(1)
+
+          if not isinstance(data, list) or not data:
+              print(f"{path} must be a non-empty array of verses", file=sys.stderr)
+              sys.exit(1)
+
+          errors = []
+          seen_ids = set()
+          for i, verse in enumerate(data):
+              if not isinstance(verse, dict):
+                  errors.append(f"verse {i} is not an object")
+                  continue
+              for field in required:
+                  value = verse.get(field)
+                  if not isinstance(value, str) or not value.strip():
+                      errors.append(f"verse {i} missing non-empty string field '{field}'")
+              verse_id = verse.get("id")
+              if isinstance(verse_id, str) and verse_id.strip():
+                  if verse_id in seen_ids:
+                      errors.append(f"duplicate verse id '{verse_id}'")
+                  seen_ids.add(verse_id)
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+
+          print(f"Validated {len(data)} verses in {path}")
+          PY
+      - name: Stage public site files
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/data
+          cp index.html app.css app.js manifest.webmanifest .nojekyll _site/
+          cp data/verses.json _site/data/
+          cp -R icons _site/icons
+          test -f _site/index.html
+          test -f _site/data/verses.json
+          test -f _site/icons/icon.svg
+          test ! -e _site/README.md
+          test ! -e _site/icon.svg
+          test ! -e _site/.github
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
